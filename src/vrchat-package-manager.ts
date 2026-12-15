@@ -41,3 +41,46 @@ export const VRChatPackageManifestSchema = UnityPackageManifestSchema.extend({
 });
 
 export type VRChatPackageManifest = z.infer<typeof VRChatPackageManifestSchema>;
+
+/**
+ * Schema for a VRChat Package Manager repo listing.
+ *
+ * @see https://vcc.docs.vrchat.com/vpm/repos/#format
+ */
+export const VRChatRepoListingSchema = z
+  .object({
+    /** The name of the repository. */
+    name: z.string().min(1),
+
+    /** The unique identifier of the repository. */
+    id: z.string().min(1),
+
+    /** The URL of the repo listing, which may be omitted for local listings. */
+    url: z.url().optional(),
+
+    /** The author of the repository. */
+    author: z.string().min(1),
+
+    /** A description of the repository. */
+    description: z.string().optional(),
+
+    /** A map of package names to their listing entries. */
+    packages: z.record(
+      z.string(),
+      z
+        .object({
+          /** A map of semantic versions to their package manifests. */
+          versions: z.record(
+            z.string(),
+            VRChatPackageManifestSchema.extend({
+              /** The SHA-256 checksum of the package ZIP archive. */
+              zipSHA256: z.string().optional(),
+            }),
+          ),
+        })
+        .catchall(z.unknown()),
+    ),
+  })
+  .catchall(z.unknown());
+
+export type VRChatRepoListing = z.infer<typeof VRChatRepoListingSchema>;
