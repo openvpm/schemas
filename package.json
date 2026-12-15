@@ -1,7 +1,7 @@
 {
   "name": "@openvpm/schema",
   "version": "1.0.0",
-  "description": "",
+  "description": "Schemas and types for UPM and VPM.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -19,7 +19,7 @@
     "format": "prettier --write ."
   },
   "keywords": [],
-  "author": "",
+  "author": "Konosuke Nishi",
   "license": "ISC",
   "packageManager": "pnpm@12.29.0",
   "type": "module",
