@@ -12,13 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7.2.0
+
+      - uses: pnpm/setup@v3
         with:
-          node-version: 26
+          runtime: node@26
+          install: false
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Build and pack
-        run: pnpm pack --pack-destination "$RUNNER_TEMP"
+      - run: pnpm pack --pack-destination "$RUNNER_TEMP"
