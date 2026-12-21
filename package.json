@@ -20,7 +20,7 @@
   },
   "keywords": [],
   "author": "Konosuke Nishi",
-  "license": "ISC",
+  "license": "MIT",
   "packageManager": "pnpm@12.29.0",
   "type": "module",
   "dependencies": {
